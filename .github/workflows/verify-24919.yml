@@ -1,0 +1,15 @@
+name: Verify kickstart channel resolution
+on:
+  push:
+    branches: [verify/24919-rebase]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sh -n packaging/installer/kickstart.sh
+          sh -n packaging/repoconfig/build-deb.sh
+          python3 packaging/installer/tests/test_kickstart_channels.py -v
